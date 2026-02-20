@@ -1,0 +1,365 @@
+:root {
+    --primary-color: #29B6F6;
+    --primary-dark: #0288D1;
+    --accent-color: #4FC3F7;
+    --bg-gradient-start: #29B6F6;
+    --bg-gradient-end: #E1F5FE;
+    --text-color: #37474F;
+    --text-light: #ECEFF1;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --alert-color: #ef5350;
+    --success-color: #66BB6A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    /* Hide scrollbar for the prototype feel */
+}
+
+/* Mobile Container Simulation */
+.app-container {
+    width: 100%;
+    max-width: 414px;
+    /* iPhone Max width approx */
+    height: 100vh;
+    max-height: 896px;
+    background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.app-header {
+    padding: 20px;
+    padding-top: 40px;
+    /* Safe area */
+    text-align: center;
+    color: white;
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.logo-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 5px;
+}
+
+.logo-text h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Water Circle */
+.water-indicator-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    position: relative;
+}
+
+.water-circle {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    border: 4px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+}
+
+.water-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+    /* Water Level */
+    background: #0288D1;
+    border-radius: 40%;
+    /* Creates the wave shape initially, but animation handles it */
+    z-index: 1;
+    animation: wave-rotate 6s linear infinite;
+    transform-origin: 50% 50%;
+    /* To make it look like a wave, we usually use a very large element rotating */
+    width: 200%;
+    height: 200%;
+    left: -50%;
+    bottom: -165%;
+    /* Adjust to set level */
+    border-radius: 40%;
+    opacity: 0.8;
+}
+
+.water-wave.wave-2 {
+    bottom: -168%;
+    background: #03A9F4;
+    opacity: 0.6;
+    border-radius: 45%;
+    animation: wave-rotate 8s linear infinite reverse;
+}
+
+@keyframes wave-rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.circle-content {
+    z-index: 10;
+    text-align: center;
+    color: #37474F;
+    background: rgba(255, 255, 255, 0.9);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    display: flex;
+    /* Centering text */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.circle-content .label {
+    font-size: 0.9rem;
+    color: #78909C;
+    margin-bottom: 5px;
+}
+
+.circle-content .value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #37474F;
+}
+
+/* Decorative SVG Ring */
+.progress-ring {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 268px;
+    height: 268px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.progress-ring__circle {
+    stroke-dasharray: 800;
+    stroke-dashoffset: 600;
+    /* Just a visual segment */
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+    opacity: 0.3;
+}
+
+/* Ticks */
+.tick {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    z-index: 20;
+}
+
+.tick.top {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tick.bottom {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tick.left {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.tick.right {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-header h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #546E7A;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card-body p {
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    color: #546E7A;
+}
+
+.status-ok {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.alert-box {
+    margin-top: 10px;
+    background: #FFEBEE;
+    color: #D32F2F;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+}
+
+.guardian-icon {
+    margin: 10px 0;
+    font-size: 24px;
+    color: #0288D1;
+    position: relative;
+    width: fit-content;
+}
+
+.check-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -5px;
+    font-size: 12px;
+    background: white;
+    border-radius: 50%;
+    padding: 2px;
+    color: var(--success-color);
+}
+
+/* Goal Card Specifics */
+.goal-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    color: #546E7A;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: #E0E0E0;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #29B6F6, #0288D1);
+    border-radius: 4px;
+}
+
+.due-date {
+    font-size: 0.75rem;
+    color: #90A4AE;
+}
+
+
+/* Bottom Navigation */
+.bottom-nav {
+    background: white;
+    padding: 15px 20px 25px 20px;
+    /* Extra padding for bottom safe area */
+    display: flex;
+    justify-content: space-between;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #90A4AE;
+    gap: 5px;
+    transition: color 0.3s;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+.nav-item i {
+    font-size: 20px;
+}
+
+.nav-item span {
+    font-size: 0.7rem;
+    font-weight: 500;
+}

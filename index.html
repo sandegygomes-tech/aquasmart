@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSmart - Monitoramento Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Drop Outline (Dark Blue) -->
+                    <path d="M50 5 C50 5 90 45 90 65 A40 40 0 1 1 10 65 C10 45 50 5 50 5 Z" stroke="#003B6F"
+                        stroke-width="6" fill="white" />
+
+                    <!-- Bars (Cyan) -->
+                    <rect x="32" y="52" width="10" height="22" rx="2" fill="#00ACED" />
+                    <rect x="46" y="38" width="10" height="36" rx="2" fill="#00ACED" />
+
+                    <!-- Circuit Lines and Nodes (Cyan) -->
+                    <path d="M56 45 L68 35" stroke="#00ACED" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="72" cy="32" r="4" stroke="#00ACED" stroke-width="3" fill="white" />
+
+                    <path d="M56 65 L68 55" stroke="#00ACED" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="72" cy="52" r="4" stroke="#00ACED" stroke-width="3" fill="white" />
+
+                    <path d="M56 70 L68 76" stroke="#00ACED" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="72" cy="80" r="4" stroke="#00ACED" stroke-width="3" fill="white" />
+                </svg>
+                <div class="logo-text">
+                    <h1>AquaSmart</h1>
+                    <span class="subtitle">Gestão Individualizada do Consumo de Água</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Water Circle Indicator -->
+            <div class="water-indicator-container">
+                <div class="water-circle">
+                    <div class="water-wave"></div>
+                    <div class="water-wave wave-2"></div>
+                    <div class="circle-content">
+                        <span class="label">Consumo Diário:</span>
+                        <h2 class="value">145 Litros</h2>
+                    </div>
+
+                    <!-- Decorative ticks around circle -->
+                    <div class="tick top"></div>
+                    <div class="tick right"></div>
+                    <div class="tick bottom"></div>
+                    <div class="tick left"></div>
+
+                    <!-- Circular progress track (visual only) -->
+                    <svg class="progress-ring" width="260" height="260">
+                        <circle class="progress-ring__circle" stroke="white" stroke-width="4" fill="transparent" r="128"
+                            cx="130" cy="130" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Dashboard Cards -->
+            <div class="dashboard-cards">
+                <!-- Guardian Active Card -->
+                <div class="card guardian-card">
+                    <div class="card-header">
+                        <h3>GUARDIÃO ATIVO</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="status-line">Última Verificação: <span id="last-check">08:00</span></p>
+                        <p class="status-line">Status: <span class="status-ok">Normal</span></p>
+
+                        <div class="guardian-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <i class="fa-solid fa-check check-badge"></i>
+                        </div>
+
+                        <div class="alert-box warning">
+                            <p>Alerta: Vazamento Detectado (<span id="leak-time">09:15</span>)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Goal Card -->
+                <div class="card goal-card">
+                    <div class="card-header">
+                        <h3>META MENSAL</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="goal-info">
+                            <span>Progress</span>
+                            <span>100L</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 65%"></div>
+                        </div>
+                        <p class="due-date">Venc: 28/01/26</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Histórico</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Alertas</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Ajustes</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
